@@ -1,0 +1,31 @@
+name: Publish Mereu Foundation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: mereu-pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and unpack public website
+        run: |
+          echo '9af5df85a18e81900020d82cabb583b5b6385a3b763c26ec7f981560b6c08380  mereu-public.zip' | sha256sum -c -
+          unzip -q mereu-public.zip -d dist
+          test -f dist/index.html && test -f dist/es/index.html && test -f dist/selela/index.html
+          test ! -e dist/admin && test ! -e dist/office && test ! -e dist/private
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
