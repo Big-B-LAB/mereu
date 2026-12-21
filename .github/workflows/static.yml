@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - name: Verify and unpack public website
         run: |
-          echo '9af5df85a18e81900020d82cabb583b5b6385a3b763c26ec7f981560b6c08380  mereu-public.zip' | sha256sum -c -
+          echo 'b812730b723b6c77ccefe681a2c156444dbd5d427081a07c5b1627ce53d720c2  mereu-public.zip' | sha256sum -c -
           unzip -q mereu-public.zip -d dist
           test -f dist/index.html && test -f dist/es/index.html && test -f dist/selela/index.html
           test ! -e dist/admin && test ! -e dist/office && test ! -e dist/private
